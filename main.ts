@@ -21,6 +21,14 @@ function main(): void {
   if (bad) {
     throw new Error("control character in line");
   }
+  const quoteOpen = LINE.indexOf(": '");
+  if (quoteOpen === -1) {
+    throw new Error("line must contain quoted speech");
+  }
+  const quoteClose = LINE.indexOf("'", quoteOpen + 3);
+  if (quoteClose === -1) {
+    throw new Error("line must contain closing quote for speech");
+  }
   const dir = outDir();
   mkdirSync(dir, { recursive: true });
   const target = join(dir, "entry.txt");
